@@ -1,43 +1,43 @@
-public class Player implements Attacker {
-    private int atk;
+public class Player {
     private int dollar;
-    private int cost;
+    private int atk;
+    private int upgradeCost;
 
     public Player() {
-        this(1, 0, 30);
+        reset();
     }
 
-    public Player(int atk, int dollar, int cost) {
-        this.atk = atk;
+    public void attack(Target target) {
+        if (target == null || !target.isAlive()) return;
+        int dealt = target.takeDamage(this.atk);
+        this.dollar += dealt;
+    }
+
+    public boolean canUpgrade() {
+        return dollar >= upgradeCost;
+    }
+
+    public boolean upgrade() {
+        if (!canUpgrade()) return false;
+        dollar -= upgradeCost;
+        atk += 1;
+        upgradeCost = Math.max(upgradeCost + 1, (int) (upgradeCost * 1.5));
+        return true;
+    }
+
+    public void reset() {
+        this.dollar = 0;
+        this.atk = 1;
+        this.upgradeCost = 10;
+    }
+
+    public void restore(int dollar, int atk, int upgradeCost) {
         this.dollar = dollar;
-        this.cost = cost;
-    }
-
-    public int getAtk() {
-        return atk;
-    }
-
-    public int getDollar() {
-        return dollar;
-    }
-
-    public int getCost() {
-        return cost;
-    }
-
-
-    public void restore(int atk, int dollar, int cost) {
         this.atk = atk;
-        this.dollar = dollar;
-        this.cost = cost;
+        this.upgradeCost = upgradeCost;
     }
 
-    @Override
-    public void attack(Damageable target) {
-        target.takeDamage(atk);
-    }
-
-    public void upgrade(int amount) {
-        atk += amount;
-    }
+    public int getDollar() { return dollar; }
+    public int getAtk() { return atk; }
+    public int getUpgradeCost() { return upgradeCost; }
 }

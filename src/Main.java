@@ -1,5 +1,5 @@
 public class Main {
     public static void main(String[] args) {
-        GameFrame gameFrame = new GameFrame();
+        JavaPunchFrame gameFrame = new JavaPunchFrame();
     }
 }
